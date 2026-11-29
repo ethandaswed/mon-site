@@ -665,7 +665,7 @@
         }
         return fr;
     }
-    function lang() { try { const l = localStorage.getItem(CLE); return LANGUES[l] ? l : "fr"; } catch { return "fr"; } }
+    function lang() { try { const l = localStorage.getItem(CLE); return LANGUES[l] ? l : "he"; } catch { return "he"; } }
     let courante = lang();
 
     // Texte traduit en conservant les espaces autour (début et fin).

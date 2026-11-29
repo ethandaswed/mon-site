@@ -54,7 +54,7 @@ const NOTIFICATIONS = [];
 (() => {
     const byId = (id) => document.getElementById(id);
     const esc = (s) => String(s).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
-    const langue = () => (window.EG_LANGUE ? window.EG_LANGUE.lire() : "fr");
+    const langue = () => (window.EG_LANGUE ? window.EG_LANGUE.lire() : "he");
 
     // Petit message en bas de l'écran (même élément que celui du panier)
     function toast(texte) {

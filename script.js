@@ -844,7 +844,7 @@ if (carrousel) {
     // Page Paramètres (sans compte : tout est gardé sur l'appareil)
     const zr = document.getElementById("zone-parametres");
     function rendreParametres() {
-        const pr = getPrefs(), lg = window.EG_LANGUE ? window.EG_LANGUE.lire() : "fr";
+        const pr = getPrefs(), lg = window.EG_LANGUE ? window.EG_LANGUE.lire() : "he";
         const seg = (nom, liste, val) => '<div class="seg" role="group" data-pref="' + nom + '">' + liste.map(([v, lib, ico]) =>
             '<button type="button" data-val="' + v + '" aria-pressed="' + (String(val) === v) + '">' + (ico || "") + '<span>' + lib + '</span></button>').join("") + '</div>';
         const ligne = (titre, aide, ctrl) => '<div class="reglage"><div class="reglage-txt"><strong>' + titre + '</strong>' + (aide ? '<small>' + aide + '</small>' : "") + '</div>' + ctrl + '</div>';
