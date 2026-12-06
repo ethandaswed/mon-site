@@ -59,32 +59,48 @@ const prixOriginal = (c) => c.dispo && enPromo(c) ? reduire(prixBase(c), prixBas
 // [fichier image, titre, description, prix affiché, disponible ?, afficher sur l'accueil ?]
 // Prix vide ("") = œuvre non vendue (visible seulement sur l'accueil).
 const CREATIONS = [
-    ["michael-jackson.jpeg", "Michael Jackson", "Portrait de Michael Jackson peint entièrement à la main. Une œuvre unique, idéale pour les passionnés de musique et de portraits artistiques.", "1000 ₪", true, false],
+    ["terminator.jpeg", "Terminator", "Portrait de Terminator en niveaux de gris, peint à la main. Un style pop art très graphique, avec de forts contrastes entre le noir et le blanc.", "500 ₪", true, true],
+    ["loki.jpeg", "Loki", "Loki assis sur son trône, entouré d'énergie verte. Un travail minutieux sur les reflets, les textures et l'ambiance mystérieuse.", "600 ₪", false, true],
+    ["doctor-doom.jpeg", "Doctor Doom", "Doctor Doom avançant dans une brume verte. Armure, cape et reflets métalliques peints avec beaucoup de détails.", "600 ₪", false, true],
+    ["sous-la-pluie.jpeg", "Sous la pluie", "Une scène sombre sous la pluie, dans des teintes vertes et noires. Un fort contraste et beaucoup d'atmosphère.", "500 ₪", false, true],
+    ["silhouette.jpeg", "Silhouette", "Une silhouette en nuances de gris sur fond noir. Un style épuré qui joue sur la lumière et les courbes.", "400 ₪", true, true],
+    ["michael-jackson.jpeg", "Michael Jackson", "Portrait de Michael Jackson dessiné entièrement à la main, aux couleurs chaudes sur fond noir. Une œuvre unique, idéale pour les passionnés de musique et de portraits artistiques.", "300 ₪", true, false],
     ["street-fighter.jpeg", "Street Fighter", "Une création colorée inspirée de l'univers de Street Fighter, qui met en avant l'énergie et l'intensité du combat.", "600 ₪", true, true],
     ["dark-angel.jpeg", "Dark Angel", "Une création artistique réalisée à la main sur toile. Une œuvre sombre et originale, pensée pour apporter une vraie présence à votre intérieur.", "400 ₪", true, false],
-    ["tate langdon.jpeg", "Tate Langdon", "Portrait au crayon avec un travail détaillé sur le visage, les ombres et l'effet squelette. Une création sombre entièrement dessinée à la main.", "400 ₪", true, false],
-    ["sukuna.jpeg", "Sukuna", "Création inspirée de Sukuna, aux couleurs intenses et aux forts contrastes. Le noir, le rouge et le rose donnent beaucoup de puissance au personnage.", "500 ₪", true, true],
-    ["deadpool in love.jpeg", "Deadpool in Love", "Deadpool dans une ambiance plus légère. Les tons rouges, roses et violets donnent au dessin un style très reconnaissable.", "500 ₪", true, false],
-    ["pain naruto shippuden.jpeg", "Pain", "Création inspirée de Pain (Naruto Shippuden), dominée par le noir, le blanc et le rouge. Un dessin très contrasté.", "600 ₪", true, false],
-    ["moon knight.jpeg", "Moon Knight", "Une composition mêlant plusieurs personnages de Moon Knight. Le contraste entre les costumes clairs et le fond violet apporte de la profondeur.", "600 ₪", true, false],
-    ["spider team.jpeg", "Spider Team", "Une grande composition réunissant plusieurs héros araignées dans une scène dynamique, pleine de couleurs et de détails.", "400 ₪", true, false],
-    ["ken kaneki.jpeg", "Ken Kaneki", "Portrait inspiré de Ken Kaneki, avec un travail sur le contraste entre le noir et le blanc et quelques touches de couleur.", "500 ₪", true, false],
-    ["eijiro kirishima.jpeg", "Eijiro Kirishima", "Une illustration très contrastée autour du noir, du blanc et du rouge. Les traits marqués donnent une impression de puissance et de mouvement.", "500 ₪", true, false],
-    ["eddie stranger things.jpeg", "Eddie", "Un guitariste dans une ambiance électrique. Les tons bleus, violets et rouges donnent à la scène une atmosphère intense.", "500 ₪", true, false],
-    ["ichigo.jpeg", "Ichigo", "Création inspirée d'Ichigo, dominée par le bleu, le noir et le blanc. Le mouvement de la scène donne beaucoup d'énergie au personnage.", "600 ₪", true, false],
-    ["gohan.jpeg", "Gohan", "Gohan entouré d'effets d'énergie, avec des couleurs puissantes. Les tons jaunes et bleus renforcent le dynamisme de la scène.", "600 ₪", true, false],
-    ["batman qui rit.jpeg", "Batman qui rit", "Un portrait sombre entièrement réalisé au crayon, avec un important travail sur les ombres, les contrastes et les détails. Une ambiance inquiétante.", "500 ₪", true, true],
-    ["black goku.jpeg", "Black Goku", "Une création très colorée, en nuances de rose, violet et rouge, qui met en avant la puissance du personnage avec beaucoup de mouvement.", "600 ₪", false, true],
-    ["deadpool.jpeg", "Deadpool", "Une création dynamique et très colorée. Les couleurs vives et les nombreux détails représentent le côté explosif du personnage.", "700 ₪", true, true],
-    ["ghost face.jpeg", "Ghost Face", "Une ambiance volontairement sombre. Le mélange du noir, du blanc et du rouge crée un contraste puissant.", "500 ₪", true, true],
+    ["tate langdon.jpeg", "Tate Langdon", "Portrait au crayon avec un travail détaillé sur le visage, les ombres et l'effet squelette. Une création sombre entièrement dessinée à la main.", "300 ₪", true, false],
+    ["sukuna.jpeg", "Sukuna", "Création inspirée de Sukuna, aux couleurs intenses et aux forts contrastes. Le noir, le rouge et le rose donnent beaucoup de puissance au personnage.", "300 ₪", true, true],
+    ["deadpool in love.jpeg", "Deadpool in Love", "Deadpool dans une ambiance plus légère. Les tons rouges, roses et violets donnent au dessin un style très reconnaissable.", "300 ₪", true, false],
+    ["pain naruto shippuden.jpeg", "Pain", "Création inspirée de Pain (Naruto Shippuden), dominée par le noir, le blanc et le rouge. Un dessin très contrasté.", "300 ₪", true, false],
+    ["moon knight.jpeg", "Moon Knight", "Une composition mêlant plusieurs personnages de Moon Knight. Le contraste entre les costumes clairs et le fond violet apporte de la profondeur.", "300 ₪", true, false],
+    ["spider team.jpeg", "Spider Team", "Une grande composition réunissant plusieurs héros araignées dans une scène dynamique, pleine de couleurs et de détails.", "300 ₪", true, false],
+    ["ken kaneki.jpeg", "Ken Kaneki", "Portrait inspiré de Ken Kaneki, avec un travail sur le contraste entre le noir et le blanc et quelques touches de couleur.", "300 ₪", true, false],
+    ["eijiro kirishima.jpeg", "Eijiro Kirishima", "Une illustration très contrastée autour du noir, du blanc et du rouge. Les traits marqués donnent une impression de puissance et de mouvement.", "300 ₪", true, false],
+    ["eddie stranger things.jpeg", "Eddie", "Un guitariste dans une ambiance électrique. Les tons bleus, violets et rouges donnent à la scène une atmosphère intense.", "300 ₪", true, false],
+    ["ichigo.jpeg", "Ichigo", "Création inspirée d'Ichigo, dominée par le bleu, le noir et le blanc. Le mouvement de la scène donne beaucoup d'énergie au personnage.", "300 ₪", true, false],
+    ["gohan.jpeg", "Gohan", "Gohan entouré d'effets d'énergie, avec des couleurs puissantes. Les tons jaunes et bleus renforcent le dynamisme de la scène.", "300 ₪", true, false],
+    ["batman qui rit.jpeg", "Batman qui rit", "Un portrait sombre entièrement réalisé au crayon, avec un important travail sur les ombres, les contrastes et les détails. Une ambiance inquiétante.", "300 ₪", true, true],
+    ["black goku.jpeg", "Black Goku", "Une création très colorée, en nuances de rose, violet et rouge, qui met en avant la puissance du personnage avec beaucoup de mouvement.", "300 ₪", false, true],
+    ["deadpool.jpeg", "Deadpool", "Une création dynamique et très colorée. Les couleurs vives et les nombreux détails représentent le côté explosif du personnage.", "300 ₪", true, true],
+    ["ghost face.jpeg", "Ghost Face", "Une ambiance volontairement sombre. Le mélange du noir, du blanc et du rouge crée un contraste puissant.", "300 ₪", true, true],
     ["gohan beast.jpeg", "Gohan Beast", "Une création qui cherche à représenter toute la puissance de Gohan Beast : couleurs intenses, contrastes et détails.", "600 ₪", false, true],
-    ["it.jpeg", "It", "Un portrait au crayon avec un travail particulier sur le visage, les ombres et les détails. Une atmosphère sombre et précise.", "400 ₪", true, true],
-    ["kid buu.jpeg", "Kid Buu", "Une création très colorée inspirée de Kid Buu et de Dragon Ball, aux nuances de rose et aux couleurs intenses.", "600 ₪", true, true],
-    ["dessin joker.jpg.jpeg", "Joker", "Un portrait du Joker principalement au crayon, avec une attention particulière portée au visage, au regard et aux ombres.", "400 ₪", true, true]
+    ["it.jpeg", "It", "Un portrait au crayon avec un travail particulier sur le visage, les ombres et les détails. Une atmosphère sombre et précise.", "300 ₪", true, true],
+    ["kid buu.jpeg", "Kid Buu", "Une création très colorée inspirée de Kid Buu et de Dragon Ball, aux nuances de rose et aux couleurs intenses.", "300 ₪", true, true],
+    ["dessin joker.jpg.jpeg", "Joker", "Un portrait du Joker principalement au crayon, avec une attention particulière portée au visage, au regard et aux ombres.", "300 ₪", true, true]
 ].map(([fichier, titre, description, prix, dispo, accueil]) => ({ fichier, titre, description, prix, dispo, accueil }));
+
+// Créations proposées UNIQUEMENT en poster imprimé (pas d'original à vendre).
+// Techniques : les dessins sur papier sont au crayon ou au feutre ; tout le reste est peint sur toile.
+const FEUTRE = ["michael-jackson.jpeg", "black goku.jpeg", "deadpool in love.jpeg", "deadpool.jpeg", "eddie stranger things.jpeg", "eijiro kirishima.jpeg", "ghost face.jpeg", "gohan.jpeg", "ichigo.jpeg", "ken kaneki.jpeg", "kid buu.jpeg", "spider team.jpeg", "sukuna.jpeg", "moon knight.jpeg", "pain naruto shippuden.jpeg"];
+const POSTER_SEULEMENT = ["loki.jpeg", "doctor-doom.jpeg", "sous-la-pluie.jpeg"];
+const posterSeul = (c) => POSTER_SEULEMENT.includes(c.fichier);
 
 // Mots-clés de chaque œuvre : affichés sur la fiche et utilisés par la recherche (modifiez-les librement).
 const MOTS_CLES = {
+    "Terminator": ["film", "science-fiction", "schwarzenegger", "robot", "noir et blanc", "pop art"],
+    "Loki": ["marvel", "super-héros", "série", "trône", "vert", "dieu"],
+    "Doctor Doom": ["marvel", "super-héros", "comics", "fatalis", "vert", "armure"],
+    "Sous la pluie": ["pluie", "vert", "sombre", "ambiance"],
+    "Silhouette": ["art", "abstrait", "corps", "noir et blanc", "gris"],
     "Michael Jackson": ["musique", "chanteur", "roi de la pop", "portrait", "pop", "star"],
     "Street Fighter": ["jeu vidéo", "combat", "arcade", "capcom", "ryu", "ken", "gaming"],
     "Dark Angel": ["ange", "sombre", "gothique", "fantasy", "noir", "toile"],
@@ -113,7 +129,7 @@ const TAGS_CRAYON = ["tate langdon.jpeg", "batman qui rit.jpeg", "it.jpeg", "des
 const COULEURS = ["rouge", "bleu", "noir", "blanc", "rose", "violet", "jaune", "vert", "orange", "gris", "doré"];
 CREATIONS.forEach((c) => {
     const crayon = TAGS_CRAYON.includes(c.fichier), d = c.description.toLowerCase();
-    const plus = ["réaliste", "fait main", "pièce unique", crayon ? "crayon" : "peinture", ...COULEURS.filter((k) => d.includes(k))];
+    const plus = ["réaliste", ...(posterSeul(c) ? ["poster"] : ["fait main", "pièce unique"]), crayon ? "crayon" : FEUTRE.includes(c.fichier) ? "feutre" : "peinture", ...COULEURS.filter((k) => d.includes(k))];
     c.mots = [...new Set([...(MOTS_CLES[c.titre] || []), ...plus])];
 });
 
@@ -249,7 +265,7 @@ if (fenetre) {
 // Galerie de l'accueil : créations disponibles, avec titre et prix
 const grille = document.querySelector(".grille-dessins");
 if (grille) {
-    CREATIONS.filter((c) => c.accueil && c.dispo).slice(0, 8).forEach((c) => {
+    CREATIONS.filter((c) => c.accueil && (c.dispo || posterSeul(c))).slice(0, 8).forEach((c) => {
         const b = document.createElement("button");
         b.type = "button";
         b.setAttribute("aria-label", "Voir " + c.titre);
@@ -257,7 +273,7 @@ if (grille) {
         const img = b.querySelector("img");
         img.src = "./" + c.fichier; img.alt = c.titre;
         b.querySelector("strong").textContent = c.titre;
-        b.querySelector(".legende > span").innerHTML = c.dispo ? prixHtml(prixBase(c), prixOriginal(c)) : prixBase(c) + " ₪";
+        b.querySelector(".legende > span").innerHTML = posterSeul(c) ? "Poster · " + prixHtml(prixPoster(c, false), prixPosterSolde(c, false)) : c.dispo ? prixHtml(prixBase(c), prixOriginal(c)) : prixBase(c) + " ₪";
         b.addEventListener("click", () => ouvrirCreation(c));
         grille.appendChild(b);
     });
@@ -559,6 +575,7 @@ if (carrousel) {
         const radio = (nom, val) => document.querySelector('input[name="' + nom + '"][value="' + val + '"]');
         radio("version-produit", "original").checked = !poster;
         radio("version-produit", "original").disabled = !c.dispo;
+        { const lo = radio("version-produit", "original").closest("label"); if (lo) lo.hidden = posterSeul(c); }
         radio("version-produit", "poster").checked = poster;
         radio("cadre-produit", "sans").checked = !ch.cadre;
         radio("cadre-produit", "avec").checked = ch.cadre;
@@ -933,12 +950,12 @@ if (carrousel) {
     const CRAYON = ["tate langdon.jpeg", "batman qui rit.jpeg", "it.jpeg", "dessin joker.jpg.jpeg"];
     const UNIVERS = {
         "Manga et anime": ["sukuna.jpeg", "pain naruto shippuden.jpeg", "ken kaneki.jpeg", "eijiro kirishima.jpeg", "ichigo.jpeg", "gohan.jpeg", "black goku.jpeg", "gohan beast.jpeg", "kid buu.jpeg"],
-        "Super-héros et comics": ["deadpool in love.jpeg", "moon knight.jpeg", "spider team.jpeg", "batman qui rit.jpeg", "deadpool.jpeg", "dessin joker.jpg.jpeg"],
-        "Horreur et séries": ["tate langdon.jpeg", "eddie stranger things.jpeg", "ghost face.jpeg", "it.jpeg"]
+        "Super-héros et comics": ["loki.jpeg", "doctor-doom.jpeg", "deadpool in love.jpeg", "moon knight.jpeg", "spider team.jpeg", "batman qui rit.jpeg", "deadpool.jpeg", "dessin joker.jpg.jpeg"],
+        "Horreur et séries": ["terminator.jpeg", "tate langdon.jpeg", "eddie stranger things.jpeg", "ghost face.jpeg", "it.jpeg"]
     };
     const liste = CREATIONS.filter((c) => c.prix).map((c) => ({ ...c,
         univers: Object.keys(UNIVERS).find((k) => UNIVERS[k].includes(c.fichier)) || "Musique, jeux et art",
-        tech: CRAYON.includes(c.fichier) ? "Crayon" : "Couleur", p: Number((c.prix.match(/\d+/) || [0])[0]) }));
+        tech: CRAYON.includes(c.fichier) ? "Crayon" : FEUTRE.includes(c.fichier) ? "Feutre" : "Peinture", p: Number((c.prix.match(/\d+/) || [0])[0]) }));
     const f = { q: "", univers: "", tech: "" };
     const TRIS = { prix_asc: (a, b) => a.p - b.p, prix_desc: (a, b) => b.p - a.p, nom: (a, b) => a.titre.localeCompare(b.titre, "fr"), dispo: (a, b) => b.dispo - a.dispo };
     const norm = (t) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
@@ -957,10 +974,10 @@ if (carrousel) {
         const fav = window.EG && EG.estFavori(c.fichier);
         const el = document.createElement("article");
         el.className = "projet" + (c.dispo ? "" : " rupture");
-        el.innerHTML = `<button type="button" class="projet-visuel" aria-label="Voir ${c.titre}"><img loading="lazy" src="./${c.fichier}" alt="Tableau ${c.titre}">${c.dispo ? "" : '<span class="badge-rupture">Original vendu</span>'}</button>` +
+        el.innerHTML = `<button type="button" class="projet-visuel" aria-label="Voir ${c.titre}"><img loading="lazy" src="./${c.fichier}" alt="Tableau ${c.titre}">${c.dispo ? "" : '<span class="badge-rupture">' + (posterSeul(c) ? 'Poster seulement' : 'Original vendu') + '</span>'}</button>` +
             `<button type="button" class="coeur" aria-pressed="${!!fav}" aria-label="Favori : ${c.titre}">${fav ? "♥" : "♡"}</button>` +
             `<div class="projet-corps"><small>${c.univers}, ${c.tech.toLowerCase()}</small><h3>${c.titre}</h3><p class="prix"></p><p class="stock"></p>` +
-            `<select class="version" aria-label="Version de ${c.titre}"><option value="original"${c.dispo ? "" : " disabled"}>Original · ${c.dispo ? prixOriginal(c) + " ₪" : "vendu"}</option><option value="poster"></option></select>` +
+            `<select class="version" aria-label="Version de ${c.titre}"><option value="original"${c.dispo ? "" : " disabled"}${posterSeul(c) ? " hidden" : ""}>Original · ${c.dispo ? prixOriginal(c) + " ₪" : "vendu"}</option><option value="poster"></option></select>` +
             `<select class="cadre-poster" aria-label="Cadre du poster ${c.titre}"><option value="sans">Sans cadre</option><option value="avec">Avec cadre (+${POSTER.SUPPLEMENT_CADRE} ₪)</option></select>` +
             `<button type="button" class="bouton ajout"></button></div>`;
         const vSel = el.querySelector(".version"), cSel = el.querySelector(".cadre-poster"), btn = el.querySelector(".ajout");
@@ -986,7 +1003,7 @@ if (carrousel) {
     }
     function afficher() {
         facette("f-univers", "univers", Object.keys(UNIVERS).concat("Musique, jeux et art"));
-        facette("f-tech", "tech", ["Couleur", "Crayon"]);
+        facette("f-tech", "tech", ["Peinture", "Feutre", "Crayon"]);
         const [lo, hi] = ($("filtre-prix").value || "0-99999").split("-").map(Number);
         const r = liste.filter((c) => (!f.q || norm(c.titre + " " + c.mots.join(" ")).includes(norm(f.q))) && (!f.univers || c.univers === f.univers) && (!f.tech || c.tech === f.tech) &&
             (!$("filtre-dispo").checked || c.dispo) && c.p >= lo && c.p <= hi);

@@ -48,6 +48,17 @@ const INFOS = { nomComplet: "", adresse: "", hebergeur: "", goatcounter: "" };
 //    Les personnes inscrites par e-mail vous arrivent dans votre boîte (Formspree) : écrivez-leur en copie cachée.
 const NOTIFICATIONS = [];
 
+// 7) BANDEAU D'ANNONCES DÉFILANT (en haut de chaque page, sous le menu).
+//    Ajoutez / retirez des lignes : texte = message, lien = page à ouvrir (facultatif).
+//    Pour couper le bandeau : BANDEAU_ACTIF = false. Une annonce peut avoir une date de fin : fin: "2026-12-31".
+const BANDEAU_ACTIF = true;
+const ANNONCES = [
+    { texte: "✨ Nouveaux tableaux : Terminator, Loki, Doctor Doom, Silhouette…", lien: "creations.html" },
+    { texte: "🎁 -10 % sur votre première commande avec le code FIRST10", lien: "compte.html?commande=1#inscription", code: "FIRST10" },
+    { texte: "🖌️ Chaque tableau est peint à la main, pièce unique", lien: "creations.html" },
+    { texte: "🖼️ Posters imprimés disponibles pour toutes les créations", lien: "creations.html" }
+];
+
 // =====================================================
 // Code (pas besoin d'y toucher)
 // =====================================================
@@ -557,3 +568,43 @@ const NOTIFICATIONS = [];
 })();
 window.EG_EXTRAS_FAIT = true;
 if (window.EG_MENU_PRET) window.EG_MENU_PRET("extras");
+
+// =====================================================
+// BANDEAU D'ANNONCES DÉFILANT
+// =====================================================
+(() => {
+    if (typeof BANDEAU_ACTIF === "undefined" || !BANDEAU_ACTIF) return;
+    try { if (sessionStorage.getItem("eg_bandeau_ferme") === "1") return; } catch { }
+    const main = document.getElementById("contenu");
+    if (!main) return;
+    const auj = Date.now();
+    const liste = ANNONCES.filter((a) => a.texte && (!a.fin || auj <= new Date(a.fin + "T23:59:59").getTime()));
+    if (!liste.length) return;
+    const tr = (t) => (window.trad ? window.trad(t) : t);
+    const bande = document.createElement("div");
+    bande.className = "bandeau"; bande.setAttribute("role", "region"); bande.setAttribute("aria-label", "Annonces");
+    const piste = document.createElement("div"); piste.className = "bandeau-piste";
+    const groupe = (cache) => {
+        const g = document.createElement("ul"); g.className = "bandeau-groupe";
+        if (cache) g.setAttribute("aria-hidden", "true");
+        liste.forEach((a) => {
+            const li = document.createElement("li"); if (a.code) li.className = "promo";
+            const el = document.createElement(a.lien ? "a" : "span");
+            el.textContent = a.texte;
+            if (a.lien) el.href = a.lien;
+            if (cache) el.tabIndex = -1;
+            if (a.code) el.addEventListener("click", () => { try { navigator.clipboard.writeText(a.code); } catch { } });
+            li.appendChild(el); g.appendChild(li);
+        });
+        return g;
+    };
+    piste.append(groupe(false), groupe(true));
+    const fermer = document.createElement("button");
+    fermer.type = "button"; fermer.className = "bandeau-fermer"; fermer.setAttribute("aria-label", "Fermer les annonces"); fermer.textContent = "×";
+    fermer.addEventListener("click", () => { bande.remove(); try { sessionStorage.setItem("eg_bandeau_ferme", "1"); } catch { } });
+    bande.append(piste, fermer);
+    main.insertBefore(bande, main.firstChild);
+    // durée proportionnelle à la longueur du texte (vitesse constante)
+    const chars = liste.reduce((n, a) => n + a.texte.length, 0);
+    piste.style.setProperty("--duree", Math.max(20, Math.round(chars * 0.35)) + "s");
+})();

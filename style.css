@@ -1531,3 +1531,34 @@ nav { background: #fff !important; -webkit-backdrop-filter: none !important; bac
     .lignes-panier:not(.compact) li > .retirer { grid-area: x; }
     .sous-total { text-align: left; }
 }
+
+/* ===== Bandeau d'annonces défilant ===== */
+.bandeau { --fond-bandeau: #151515; position: relative; display: flex; align-items: center; overflow: hidden; direction: ltr; background: var(--fond-bandeau); color: #fff; font-size: 1.1rem; font-weight: 800; letter-spacing: .01em; border-bottom: 3px solid var(--rouge); box-shadow: 0 4px 14px rgba(0,0,0,.18); }
+.bandeau-piste { display: flex; flex: 1; width: max-content; animation: bandeau-defile var(--duree, 30s) linear infinite; }
+.bandeau:hover .bandeau-piste, .bandeau:focus-within .bandeau-piste { animation-play-state: paused; }
+.bandeau-groupe { display: flex; flex-shrink: 0; margin: 0; padding: 0; list-style: none; }
+.bandeau-groupe li { display: flex; align-items: center; white-space: nowrap; }
+.bandeau-groupe li::after { content: ""; width: 8px; height: 8px; margin: 0 34px; border-radius: 50%; background: var(--rouge); }
+.bandeau-groupe a, .bandeau-groupe span { display: block; padding: 15px 0; color: #fff; text-decoration: none; }
+.bandeau-groupe a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.bandeau-groupe a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.bandeau-groupe li.promo a { padding: 7px 20px; border-radius: 99px; background: #fff; color: var(--rouge); box-shadow: 0 0 0 3px rgba(224,0,0,.45); animation: bandeau-pouls 1.8s ease-in-out infinite; }
+.bandeau-groupe li.promo a:hover { text-decoration: none; background: #ffe9e9; }
+.bandeau-fermer { position: absolute; top: 0; right: 0; bottom: 0; width: 56px; border: 0; background: linear-gradient(90deg, transparent, var(--fond-bandeau) 45%); color: #fff; font-size: 1.7rem; line-height: 1; cursor: pointer; }
+.bandeau-fermer:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+@keyframes bandeau-defile { to { transform: translateX(-50%); } }
+@keyframes bandeau-pouls { 50% { box-shadow: 0 0 0 7px rgba(224,0,0,0); } }
+.bandeau-groupe a, .bandeau-groupe span { unicode-bidi: plaintext; direction: ltr; }
+@media (max-width: 600px) { .bandeau { font-size: 1rem; } .bandeau-groupe a, .bandeau-groupe span { padding: 12px 0; } }
+@media (prefers-reduced-motion: reduce) { .bandeau-piste { animation: none !important; overflow-x: auto; } .bandeau-groupe[aria-hidden] { display: none; } .bandeau-groupe li.promo a { animation: none; } }
+html.sans-transition .bandeau-piste, html.sans-transition .bandeau-groupe li.promo a { animation: none; }
+html.sans-transition .bandeau-piste { overflow-x: auto; }
+html.sans-transition .bandeau-groupe[aria-hidden] { display: none; }
+
+/* Accueil : cartes au format toile (5/7) pour montrer chaque tableau en entier, sans le rogner */
+.vitrine .grille-dessins img { aspect-ratio: 5 / 7; object-position: center; }
+
+/* Accueil : toutes les images alignées en haut et de même taille, même quand le titre + prix promo passent sur 2 lignes */
+.vitrine .grille-dessins { align-items: start; }
+.vitrine .grille-dessins button { align-self: start; vertical-align: top; }
+.vitrine .legende { align-items: flex-start; flex-wrap: wrap; }
