@@ -53,10 +53,10 @@ const NOTIFICATIONS = [];
 //    Pour couper le bandeau : BANDEAU_ACTIF = false. Une annonce peut avoir une date de fin : fin: "2026-12-31".
 const BANDEAU_ACTIF = true;
 const ANNONCES = [
-    { texte: "✨ Nouveaux tableaux : Terminator, Loki, Doctor Doom, Silhouette…", lien: "creations.html" },
-    { texte: "🎁 -10 % sur votre première commande avec le code FIRST10", lien: "compte.html?commande=1#inscription", code: "FIRST10" },
-    { texte: "🖌️ Chaque tableau est peint à la main, pièce unique", lien: "creations.html" },
-    { texte: "🖼️ Posters imprimés disponibles pour toutes les créations", lien: "creations.html" }
+    { texte: "Nouveaux tableaux : Terminator, Loki, Doctor Doom, Silhouette…", lien: "creations.html" },
+    { texte: "-10 % sur votre première commande avec le code FIRST10", lien: "compte.html?commande=1#inscription", code: "FIRST10" },
+    { texte: "Chaque tableau est peint à la main, pièce unique", lien: "creations.html" },
+    { texte: "Posters imprimés disponibles pour toutes les créations", lien: "creations.html" }
 ];
 
 // =====================================================
@@ -248,7 +248,7 @@ const ANNONCES = [
         };
         const fermer = () => { if (pan.hidden) return; pan.hidden = true; bt.setAttribute("aria-expanded", "false"); };
         const ouvrir = () => {
-            if (liens.classList.contains("ouvert")) { liens.classList.remove("ouvert"); const mm = byId("menu-mobile"); if (mm) { mm.setAttribute("aria-expanded", "false"); mm.textContent = "☰"; } }
+            if (liens.classList.contains("ouvert")) byId("menu-mobile")?.click();
             input.value = ""; rendre(); placer(); pan.hidden = false; bt.setAttribute("aria-expanded", "true");
             setTimeout(() => input.focus({ preventScroll: true }), 30);
         };
@@ -555,17 +555,52 @@ const ANNONCES = [
         if (!e.target.closest(".rg-corps, #panneau-notif")) e.preventDefault();
     }, { passive: false });
 })();
-// Bandeau de promotion (accueil et créations)
+// Offre en cours : une section sur l'accueil, un simple rappel en tête de la page Créations
 (() => {
     if (typeof promoActive !== "function" || !promoActive()) return;
-    if (!document.querySelector(".heros") && !document.querySelector(".cartes-projets")) return;
+    const accueil = document.getElementById("promo-accueil"), intro = document.querySelector(".boutique .reassurance");
+    if (!accueil && !intro) return;
     const mini = Math.min(...PROMO.paliers.map((p) => p[1])), maxi = Math.max(...PROMO.paliers.map((p) => p[1]));
-    const d = document.createElement("div");
-    d.className = "bandeau-promo";
-    d.textContent = "Offre en cours : de -" + mini + "% à -" + maxi + "% sur une sélection de tableaux et de posters" + (PROMO.fin ? " jusqu'au " + new Date(PROMO.fin + "T12:00:00").toLocaleDateString("fr-FR") : "");
-    const cible = document.querySelector("main") || document.querySelector(".heros") || document.querySelector(".zone");
-    if (cible) cible.parentNode.insertBefore(d, cible);
+    const phrase = "Offre en cours : de -" + mini + "% à -" + maxi + "% sur une sélection de tableaux et de posters" + (PROMO.fin ? " jusqu'au " + new Date(PROMO.fin + "T12:00:00").toLocaleDateString("fr-FR") : "");
+    if (intro) {
+        const d = document.createElement("p");
+        d.className = "bandeau-promo";
+        d.textContent = phrase;
+        intro.before(d);
+    }
+    if (!accueil) return;
+    accueil.innerHTML = '<div class="bloc promo-bloc"><div class="promo-texte"><h2></h2><p></p><a href="creations.html" class="bouton">Voir les créations</a></div><div class="promo-oeuvres"></div></div>';
+    accueil.querySelector("h2").textContent = phrase;
+    // le code de réduction n'est affiché que si une annonce en cours le propose
+    const code = typeof ANNONCES !== "undefined" && ANNONCES.find((a) => a.code && (!a.fin || Date.now() <= new Date(a.fin + "T23:59:59").getTime()));
+    if (code) accueil.querySelector("p").textContent = code.texte; else accueil.querySelector("p").remove();
+    const zone = accueil.querySelector(".promo-oeuvres");
+    CREATIONS.filter((c) => c.dispo && enPromo(c)).slice(0, 3).forEach((c) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "promo-oeuvre";
+        b.setAttribute("aria-label", "Voir " + c.titre);
+        b.innerHTML = '<span class="vignette"><img loading="lazy" alt=""></span><span class="legende"><strong></strong><span></span></span>';
+        const img = b.querySelector("img");
+        img.src = "./" + c.fichier; img.alt = c.titre;
+        b.querySelector("strong").textContent = c.titre;
+        b.querySelector(".legende > span").innerHTML = prixHtml(prixBase(c), prixOriginal(c));
+        b.addEventListener("click", () => ouvrirCreation(c));
+        zone.appendChild(b);
+    });
+    accueil.hidden = false;
 })();
+// Page Créations sur téléphone : les filtres se déplient à la demande
+document.querySelector(".filtres-bascule")?.addEventListener("click", (e) => {
+    const ouvert = e.currentTarget.closest(".filtres").classList.toggle("ouvert");
+    e.currentTarget.setAttribute("aria-expanded", ouvert);
+});
+// En haut des pages illustrées, les boutons flottants s'effacent sur téléphone (voir style.css)
+if (document.querySelector(".heros, .cartes-projets")) {
+    const suivre = () => document.documentElement.classList.toggle("haut-de-page", window.scrollY < 420);
+    window.addEventListener("scroll", suivre, { passive: true });
+    suivre();
+}
 window.EG_EXTRAS_FAIT = true;
 if (window.EG_MENU_PRET) window.EG_MENU_PRET("extras");
 

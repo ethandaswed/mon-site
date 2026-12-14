@@ -16,7 +16,19 @@
 
     // ---------- Traductions : [français, anglais, hébreu] ----------
     const DICO = [
-        ["Code promo", "Promo code", "קוד קופון"],
+        // Bandeau d'annonces (si vous changez une annonce dans extras.js, ajoutez sa traduction ici)
+        ["Nouveaux tableaux : Terminator, Loki, Doctor Doom, Silhouette…", "New paintings: Terminator, Loki, Doctor Doom, Silhouette…", "ציורים חדשים: Terminator, Loki, Doctor Doom, Silhouette…"],
+        ["-10 % sur votre première commande avec le code FIRST10", "10% off your first order with code FIRST10", "10% הנחה על ההזמנה הראשונה עם הקוד FIRST10"],
+        ["Chaque tableau est peint à la main, pièce unique", "Every painting is hand-painted, one of a kind", "כל ציור מצויר ביד, יצירה אחת ויחידה"],
+        ["Posters imprimés disponibles pour toutes les créations", "Printed posters available for every creation", "פוסטרים מודפסים זמינים לכל היצירות"],
+        // Descriptions des dernières créations
+        ["Portrait de Terminator en niveaux de gris, peint à la main. Un style pop art très graphique, avec de forts contrastes entre le noir et le blanc.", "A hand-painted greyscale portrait of the Terminator. A very graphic pop art style, with strong contrasts between black and white.", "פורטרט של שליחות קטלנית בגווני אפור, מצויר ביד. סגנון פופ ארט גרפי מאוד, עם ניגודים חזקים בין שחור ללבן."],
+        ["Loki assis sur son trône, entouré d'énergie verte. Un travail minutieux sur les reflets, les textures et l'ambiance mystérieuse.", "Loki seated on his throne, surrounded by green energy. Meticulous work on the highlights, textures and mysterious mood.", "לוקי יושב על כס המלכות, מוקף באנרגיה ירוקה. עבודה מדוקדקת על ההשתקפויות, המרקמים והאווירה המסתורית."],
+        ["Doctor Doom avançant dans une brume verte. Armure, cape et reflets métalliques peints avec beaucoup de détails.", "Doctor Doom advancing through a green mist. Armour, cape and metallic reflections painted in great detail.", "דוקטור דום צועד בתוך ערפל ירוק. שריון, גלימה והשתקפויות מתכתיות מצוירים בפרטי פרטים."],
+        ["Une scène sombre sous la pluie, dans des teintes vertes et noires. Un fort contraste et beaucoup d'atmosphère.", "A dark scene in the rain, in shades of green and black. Strong contrast and plenty of atmosphere.", "סצנה אפלה בגשם, בגוונים של ירוק ושחור. ניגוד חזק והמון אווירה."],
+        ["Une silhouette en nuances de gris sur fond noir. Un style épuré qui joue sur la lumière et les courbes.", "A figure in shades of grey on a black background. A refined style that plays with light and curves.", "צללית בגווני אפור על רקע שחור. סגנון נקי שמשחק עם אור וקימורים."],
+        ["Portrait de Michael Jackson dessiné entièrement à la main, aux couleurs chaudes sur fond noir. Une œuvre unique, idéale pour les passionnés de musique et de portraits artistiques.", "A portrait of Michael Jackson drawn entirely by hand, in warm colours on a black background. A unique piece, ideal for lovers of music and artistic portraits.", "פורטרט של מייקל ג'קסון שצויר כולו ביד, בצבעים חמים על רקע שחור. יצירה ייחודית, אידיאלית לאוהבי מוזיקה ופורטרטים אמנותיים."],
+        ["Code promo","Promo code", "קוד קופון"],
         ["Entrez votre code", "Enter your code", "הזינו את הקוד"],
         ["Appliquer", "Apply", "החלה"],
         ["Entrez un code promo.", "Enter a promo code.", "הזינו קוד קופון."],
@@ -391,6 +403,9 @@
         ["Feutre", "Felt-tip", "טוש"],
         ["Crayon", "Pencil", "עיפרון"],
         ["couleur", "colour", "צבע"],
+        ["peinture", "painting", "ציור בצבע"],
+        ["feutre", "felt-tip", "טוש"],
+        ["Sous la pluie", "In the Rain", "בגשם"],
         ["crayon", "pencil", "עיפרון"],
         ["Original vendu", "Original sold", "המקור נמכר"],
         ["Poster seulement", "Poster only", "פוסטר בלבד"],
@@ -630,7 +645,7 @@
         [/^Tableau sur mesure (.+)$/, (m) => ["Made-to-measure painting " + m[1], "ציור בהתאמה אישית " + m[1]]],
         [/^Tableau (.+)$/, (m) => ["Painting " + m[1], "ציור " + m[1]]],
         [/^(.+) · indisponible$/, (m) => [m[1] + " · unavailable", m[1] + " · לא זמין"]],
-        [/^(.+), (couleur|crayon)$/, (m) => { const a = T(m[1], "en"), b = T(m[1], "he"); return [a + ", " + T(m[2], "en"), b + ", " + T(m[2], "he")]; }],
+        [/^(.+), (couleur|crayon|peinture|feutre)$/, (m) => { const a = T(m[1], "en"), b = T(m[1], "he"); return [a + ", " + T(m[2], "en"), b + ", " + T(m[2], "he")]; }],
         [/^Style : (.+)$/, (m) => ["Style: " + T(m[1], "en"), "סגנון: " + T(m[1], "he")]],
         [/^Sur mesure · Style : (.+?) \| Idée : ([\s\S]*)$/, (m) => ["Made to measure · Style: " + T(m[1], "en") + " | Idea: " + m[2], "בהתאמה אישית · סגנון: " + T(m[1], "he") + " | רעיון: " + m[2]]],
     ];

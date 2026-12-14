@@ -5,11 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Ethan Gallery - Tableaux personnalisés</title>
     <meta name="description" content="Ethan Gallery : transformez vos photos en tableaux personnalisés, peints et dessinés à la main. Envoyez votre photo et votre idée, je m'occupe du reste.">
-    <meta name="theme-color" content="#e00000">
+    <meta name="theme-color" content="#0c0b0b">
+    <link rel="canonical" href="https://ethangallery.art/">
+    <meta property="og:url" content="https://ethangallery.art/">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Ethan Gallery - Tableaux personnalisés">
     <meta property="og:description" content="Ethan Gallery : transformez vos photos en tableaux personnalisés, peints et dessinés à la main. Envoyez votre photo et votre idée, je m'occupe du reste.">
-    <meta property="og:image" content="dark-angel.jpeg">
+    <meta property="og:image" content="https://ethangallery.art/dark-angel.jpeg">
     <meta property="og:site_name" content="Ethan Gallery">
     <meta property="og:locale" content="he_IL">
     <meta name="twitter:card" content="summary_large_image">
@@ -18,10 +20,10 @@
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&display=swap">
+    <link id="police-he" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;500;600;700;800&display=swap">
     <script>try{var p=JSON.parse(localStorage.getItem("eg_prefs")||"{}");if(p.transitions===false||p.anim===false)document.documentElement.classList.add("sans-transition");if(p.theme==="sombre"||(p.theme==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("sombre");if(p.texte==="grand")document.documentElement.classList.add("grand");var l=localStorage.getItem("eg_lang");if(l==="fr"||l==="en"||l==="he"){document.documentElement.lang=l;document.documentElement.dir=l==="he"?"rtl":"ltr"}}catch(e){}</script>
     <script>try{if(innerWidth<=800)document.documentElement.classList.add("menu-burger")}catch(e){}try{var q=JSON.parse(localStorage.getItem("eg_prefs")||"{}"),c=document.documentElement.classList;if(q.contraste)c.add("contraste");if(q.police==="lisible")c.add("police-lisible");if(q.liens)c.add("liens-soulignes");if(q.flottants===false)c.add("sans-flottants");if(q.texte==="tres-grand")c.add("tres-grand")}catch(e){}</script>
-    <link rel="stylesheet" href="style.css?v=72">
+    <link rel="stylesheet" href="style.css?v=74">
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Ethan Gallery", "description": "Tableaux et portraits personnalisés, peints et dessinés à la main.", "telephone": "+972559955591", "sameAs": ["https://instagram.com/Ethan_bitan"]}</script>
 </head>
 <body>
@@ -47,9 +49,11 @@
             </div>
             <ul class="heros-points"><li>Peint à la main</li><li>Prix annoncé d'avance</li><li>Poster imprimé en option</li></ul>
         </div>
-        <div class="mosaique" role="group" aria-label="Quelques-unes de mes créations"><div class="col"><button type="button" class="oeuvre" data-oeuvre="deadpool.jpeg" aria-label="Voir Deadpool"><img src="./deadpool.jpeg" alt="Deadpool"></button><button type="button" class="oeuvre" data-oeuvre="tate langdon.jpeg" aria-label="Voir Tate Langdon"><img src="./tate langdon.jpeg" alt="Tate Langdon"></button></div><div class="col"><button type="button" class="oeuvre" data-oeuvre="sukuna.jpeg" aria-label="Voir Sukuna"><img src="./sukuna.jpeg" alt="Sukuna"></button><button type="button" class="oeuvre" data-oeuvre="dark-angel.jpeg" aria-label="Voir Dark Angel"><img src="./dark-angel.jpeg" alt="Dark Angel"></button></div><div class="col"><button type="button" class="oeuvre" data-oeuvre="ghost face.jpeg" aria-label="Voir Ghost Face"><img src="./ghost face.jpeg" alt="Ghost Face"></button><button type="button" class="oeuvre" data-oeuvre="street-fighter.jpeg" aria-label="Voir Street Fighter"><img src="./street-fighter.jpeg" alt="Street Fighter"></button></div></div>
+        <div class="mosaique" role="group" aria-label="Quelques-unes de mes créations"><div class="col"><button type="button" class="oeuvre" data-oeuvre="deadpool.jpeg" aria-label="Voir Deadpool"><img src="./deadpool.jpeg" alt="Deadpool" width="698" height="894"></button><button type="button" class="oeuvre" data-oeuvre="tate langdon.jpeg" aria-label="Voir Tate Langdon"><img src="./tate langdon.jpeg" alt="Tate Langdon" width="900" height="1404"></button></div><div class="col"><button type="button" class="oeuvre" data-oeuvre="sukuna.jpeg" aria-label="Voir Sukuna"><img src="./sukuna.jpeg" alt="Sukuna" width="900" height="1148"></button><button type="button" class="oeuvre" data-oeuvre="dark-angel.jpeg" aria-label="Voir Dark Angel"><img src="./dark-angel.jpeg" alt="Dark Angel" width="828" height="995"></button></div><div class="col"><button type="button" class="oeuvre" data-oeuvre="ghost face.jpeg" aria-label="Voir Ghost Face"><img src="./ghost face.jpeg" alt="Ghost Face" width="854" height="1053"></button><button type="button" class="oeuvre" data-oeuvre="street-fighter.jpeg" aria-label="Voir Street Fighter"><img src="./street-fighter.jpeg" alt="Street Fighter" width="780" height="890"></button></div></div>
     </div>
 </section>
+
+<section class="zone promo-accueil" id="promo-accueil" hidden></section>
 
 <section class="zone">
     <div class="bloc vitrine">
@@ -61,7 +65,20 @@
     </div>
 </section>
 
-<section class="zone" id="videos" hidden>
+<section class="zone zone-douce" id="apropos">
+    <div class="bloc apropos">
+        <div class="apropos-texte">
+            <h2>À propos de moi</h2>
+            <p>Je m'appelle Ethan et ma passion est l'art. J'aime dessiner, peindre et donner vie à mes idées à travers des créations uniques. Au fil du temps, j'ai développé mon propre style et commencé à réaliser des portraits et des tableaux personnalisés.</p>
+            <p>À travers Ethan Gallery, je souhaite partager mon univers et créer des œuvres qui ont une vraie signification pour chaque personne.</p>
+            <ul class="atouts"><li>100 % fait main</li><li>Pièces uniques</li><li>Posters imprimés en option</li></ul>
+            <p><a href="https://instagram.com/Ethan_bitan" target="_blank" rel="noopener" class="lien-fleche">Plus de créations sur Instagram @Ethan_bitan</a></p>
+        </div>
+        <figure class="apropos-img"><img src="./dark-angel.jpeg" alt="Tableau Dark Angel, peint à la main" width="828" height="995" loading="lazy"></figure>
+    </div>
+</section>
+
+<section class="zone zone-noire" id="videos" hidden>
     <div class="bloc">
         <h2>Dans l'atelier</h2>
         <p class="intro-bloc">Quelques instants avec moi : la peinture, le travail, le résultat.</p>
@@ -69,7 +86,7 @@
     </div>
 </section>
 
-<section class="zone zone-douce">
+<section class="zone">
     <div class="bloc">
         <h2>De votre photo à votre tableau</h2>
         <ol class="parcours">
@@ -89,7 +106,7 @@
     </div>
 </section>
 
-<section class="zone">
+<section class="zone zone-douce">
     <div class="bloc">
         <h2>Les formats et les prix</h2>
         <p class="intro-bloc">Chaque tableau est peint sur mesure. Le prix est annoncé d'avance et confirmé avec vous avant de commencer.</p>
@@ -117,19 +134,6 @@
     </div>
 </section>
 
-<section class="zone zone-douce" id="apropos">
-    <div class="bloc apropos">
-        <div class="apropos-texte">
-            <h2>À propos de moi</h2>
-            <p>Je m'appelle Ethan et ma passion est l'art. J'aime dessiner, peindre et donner vie à mes idées à travers des créations uniques. Au fil du temps, j'ai développé mon propre style et commencé à réaliser des portraits et des tableaux personnalisés.</p>
-            <p>À travers Ethan Gallery, je souhaite partager mon univers et créer des œuvres qui ont une vraie signification pour chaque personne.</p>
-            <ul class="atouts"><li>100 % fait main</li><li>Pièces uniques</li><li>Posters imprimés en option</li></ul>
-            <p><a href="https://instagram.com/Ethan_bitan" target="_blank" rel="noopener" class="lien-fleche">Plus de créations sur Instagram @Ethan_bitan</a></p>
-        </div>
-        <figure class="apropos-img"><img src="./dark-angel.jpeg" alt="Tableau Dark Angel, peint à la main" loading="lazy"></figure>
-    </div>
-</section>
-
 <section class="zone" id="nouveautes">
     <div class="bloc nouveautes">
         <h2>Ne ratez pas mon prochain tableau</h2>
@@ -149,7 +153,8 @@
             <a href="commande.html" class="bouton">Commander mon tableau</a>
             <a href="https://wa.me/972559955591" target="_blank" rel="noopener" class="bouton whatsapp">Écrire sur WhatsApp</a>
         </div>
-        <p class="appel-contact" dir="ltr"><a href="https://wa.me/972559955591" target="_blank" rel="noopener">+972 55 995 5591</a><a href="https://instagram.com/Ethan_bitan" target="_blank" rel="noopener">Instagram @Ethan_bitan</a></p>
+        <ul class="appel-garanties"><li>✓ Prix confirmé ensemble avant de commencer</li><li>✓ Fait main, pièce unique</li><li>Paiement et livraison convenus sur WhatsApp</li></ul>
+        <p class="appel-contact" dir="ltr"><a href="https://wa.me/972559955591" target="_blank" rel="noopener">+972 55 995 5591</a><a href="https://instagram.com/Ethan_bitan" target="_blank" rel="noopener">Instagram @Ethan_bitan</a><a href="contact.html">Formulaire de contact</a></p>
     </div>
 </section>
 <dialog id="fenetre-produit" aria-labelledby="produit-titre">
@@ -174,8 +179,8 @@
     <p class="pied-liens"><a href="legal.html#mentions">Mentions légales</a><a href="legal.html#confidentialite">Confidentialité</a><a href="legal.html#conditions">Conditions de vente</a><a href="parametres.html">Paramètres</a></p>
     <p class="pied-bas">© 2026 Ethan Gallery. Originaux faits main, posters imprimés en option.</p>
 </footer>
-<script src="script.js?v=72"></script>
-<script src="extras.js?v=72"></script>
-<script src="langues.js?v=72"></script>
+<script src="script.js?v=74"></script>
+<script src="extras.js?v=74"></script>
+<script src="langues.js?v=74"></script>
 </body>
 </html>

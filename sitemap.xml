@@ -1,10 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Remplacez VOTRE-DOMAINE.com par l'adresse de votre site (Ctrl+H dans VS Code) -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://VOTRE-DOMAINE.com/</loc></url>
-  <url><loc>https://VOTRE-DOMAINE.com/creations.html</loc></url>
-  <url><loc>https://VOTRE-DOMAINE.com/commande.html</loc></url>
-  <url><loc>https://VOTRE-DOMAINE.com/fonctionnement.html</loc></url>
-  <url><loc>https://VOTRE-DOMAINE.com/contact.html</loc></url>
-  <url><loc>https://VOTRE-DOMAINE.com/legal.html</loc></url>
+  <url><loc>https://ethangallery.art/</loc></url>
+  <url><loc>https://ethangallery.art/creations.html</loc></url>
+  <url><loc>https://ethangallery.art/commande.html</loc></url>
+  <url><loc>https://ethangallery.art/fonctionnement.html</loc></url>
+  <url><loc>https://ethangallery.art/contact.html</loc></url>
+  <url><loc>https://ethangallery.art/legal.html</loc></url>
 </urlset>
